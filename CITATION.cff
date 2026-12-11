@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying article."
+title: "Cortical Normative Modelling: fetal-to-neonatal normative trajectories and conditional change scores"
+authors:
+  - family-names: "González López"
+    given-names: "Raquel"
+    affiliation: "BCN Medtech, Universitat Pompeu Fabra"
+license: MIT
+repository-code: "https://github.com/rgonzalezlopez/Cortical-Normative-Modelling"
+preferred-citation:
+  type: article
+  title: "Normative trajectories and individual longitudinal change of fetal-to-neonatal cortical development"
+  authors:
+    - family-names: "González López"
+      given-names: "Raquel"
+    - family-names: "Martí-Juan"
+      given-names: "Gerard"
+    - family-names: "Eixarch"
+      given-names: "Elisenda"
+    - family-names: "González Ballester"
+      given-names: "Miguel A."
+    - family-names: "Camara"
+      given-names: "Oscar"
+  status: in-preparation

@@ -1,0 +1,9 @@
+# Private data and manuscript — never commit
+data/
+article/
+# Environment and generated outputs
+.venv/
+outputs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
