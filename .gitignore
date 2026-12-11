@@ -11,3 +11,6 @@ __pycache__/
 # Local helpers, not part of the release
 compare_to_paper.py
 run_slurm.sh
+tests/
+pytest.ini
+.github/

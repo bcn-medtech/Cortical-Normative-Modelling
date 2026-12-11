@@ -17,7 +17,6 @@ run_analyses.py    # Runs all analyses → outputs/
 make_figures.py    # Figures → outputs/figures/
 score_new_data.py  # z-scores and cSDS for new subjects
 normative_curves.ipynb  # Notebook wrapper: run the pipeline and plot descriptors
-tests/             # Checks on synthetic data
 ```
 
 ## Dependencies
