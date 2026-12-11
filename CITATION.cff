@@ -6,7 +6,7 @@ authors:
     given-names: "Raquel"
     affiliation: "BCN Medtech, Universitat Pompeu Fabra"
 license: MIT
-repository-code: "https://github.com/rgonzalezlopez/Cortical-Normative-Modelling"
+repository-code: "https://github.com/bcn-medtech/Cortical-Normative-Modelling"
 preferred-citation:
   type: article
   title: "Normative trajectories and individual longitudinal change of fetal-to-neonatal cortical development"
