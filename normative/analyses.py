@@ -290,15 +290,26 @@ def conditional_change(pw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, di
 
 # ── Section 2.5: ComBat harmonization ────────────────────────────────────────
 def combat_ref(z_ref: np.ndarray, z_ext: np.ndarray, mean_only: bool = False) -> np.ndarray:
-    """ComBat for one feature with a reference batch, no covariates, no
-    empirical Bayes: the external batch's mean and variance are matched to the
-    reference batch, which is left unchanged. Identical to neuroCombat with
-    ref_batch, eb=False and no covariates (checked in tests/)."""
+    """neuroComBat for one feature with the dHCP as reference batch, no
+    covariates and no empirical Bayes: the external batch's mean (and, unless
+    mean_only, variance) is matched to the reference batch, which is left
+    unchanged. Returns the harmonized external values."""
+    import contextlib
+    import io
+    import warnings
+    if not hasattr(np, "int"):
+        np.int = int  # neuroCombat 0.2.12 still uses the alias removed from numpy
+    from neuroCombat import neuroCombat
     z_ref, z_ext = np.asarray(z_ref, float), np.asarray(z_ext, float)
-    mu_r, sd_r = z_ref.mean(), z_ref.std(ddof=0)   # neuroCombat: pooled variance over n
-    mu_e = z_ext.mean()
-    sd_e = z_ext.std(ddof=1) if (len(z_ext) > 1 and not mean_only) else sd_r
-    return (z_ext - mu_e) / sd_e * sd_r + mu_r
+    dat = np.r_[z_ref, z_ext][None, :]
+    batch = pd.DataFrame({"batch": ["ref"] * len(z_ref) + ["ext"] * len(z_ext)})
+    # neuroCombat prints progress, and with a single feature the (unused)
+    # empirical-Bayes priors are variances over one value, which warn
+    with contextlib.redirect_stdout(io.StringIO()), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        out = neuroCombat(dat=dat, covars=batch, batch_col="batch", eb=False,
+                          ref_batch="ref", mean_only=mean_only)["data"]
+    return out[0, len(z_ref):]
 
 
 def harmonize(z: pd.DataFrame, models: dict, ext_center: str = C.EXT_CENTER,

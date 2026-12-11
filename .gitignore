@@ -7,3 +7,7 @@ outputs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Local helpers, not part of the release
+compare_to_paper.py
+run_slurm.sh

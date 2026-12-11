@@ -67,13 +67,13 @@ def test_z_and_quantile_roundtrip():
     assert np.allclose(m.y_from_z(age, z), y, atol=1e-6)
 
 
-def test_combat_ref_matches_neurocombat():
-    np.int = int  # neuroCombat 0.2.12 uses the alias removed from numpy
-    neuroCombat = pytest.importorskip("neuroCombat").neuroCombat
+def test_combat_ref_matches_reference_moments():
+    """neuroComBat (eb=False, reference batch, no covariates) reduces to matching
+    the external batch's mean and SD to the reference batch."""
     rng = np.random.default_rng(0)
-    nr, ne = 200, 14
-    X = np.hstack([rng.normal(0, 1, (3, nr)), rng.normal(0.8, 1.7, (3, ne))])
-    cov = pd.DataFrame({"batch": ["dhcp"] * nr + ["bcn"] * ne})
-    o = neuroCombat(dat=X, covars=cov, batch_col="batch", eb=False, ref_batch="dhcp")["data"]
-    mine = np.vstack([np.r_[X[i, :nr], combat_ref(X[i, :nr], X[i, nr:])] for i in range(3)])
-    assert np.abs(o - mine).max() < 1e-10
+    ref, ext = rng.normal(0, 1, 200), rng.normal(0.8, 1.7, 14)
+    h = combat_ref(ref, ext)
+    expected = (ext - ext.mean()) / ext.std(ddof=1) * ref.std(ddof=0) + ref.mean()
+    assert np.abs(h - expected).max() < 1e-10
+    hm = combat_ref(ref, ext, mean_only=True)
+    assert abs(hm.mean() - ref.mean()) < 1e-10
