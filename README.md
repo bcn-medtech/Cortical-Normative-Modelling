@@ -2,7 +2,7 @@
 
 Sex-stratified GAMLSS normative models of fetal and neonatal cortical development (dHCP), with longitudinal change scores (cSDS) and projection of external cohorts (BCNatal).
 
-Code for *Normative trajectories and individual longitudinal change of fetal-to-neonatal cortical development* (González López et al., in preparation).
+Code for *Normative trajectories and individual longitudinal changes of fetal-to-neonatal cortical development* (González López et al., in preparation).
 
 ## Structure
 
